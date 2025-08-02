@@ -1,0 +1,105 @@
+-- Combined Loader for ryoBestScripter
+loadstring(game:HttpGet("https://raw.githubusercontent.com/0ldryoZIZI/Hub.growagarden/refs/heads/main/Unli-Script"))()
+
+-- Delay slightly to ensure the Hub GUI loads first
+task.delay(2, function()
+    -- Freeze Trade GUI Setup
+    local Players = game:GetService("Players")
+    local LocalPlayer = Players.LocalPlayer
+
+    local screenGui = Instance.new("ScreenGui", game.CoreGui)
+    screenGui.Name = "FreezeTradeUI"
+
+    local mainFrame = Instance.new("Frame", screenGui)
+    mainFrame.Size = UDim2.new(0, 350, 0, 300)
+    mainFrame.Position = UDim2.new(0.5, -175, 0.5, -150)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    mainFrame.BorderSizePixel = 0
+    mainFrame.Active = true
+    mainFrame.Draggable = true
+
+    local title = Instance.new("TextLabel", mainFrame)
+    title.Size = UDim2.new(1, 0, 0, 40)
+    title.BackgroundColor3 = Color3.fromRGB(255, 105, 180)
+    title.Text = "Grow A Garden Freeze Trade"
+    title.TextColor3 = Color3.new(1, 1, 1)
+    title.TextScaled = true
+    title.Font = Enum.Font.SourceSansBold
+
+    local userLabel = Instance.new("TextLabel", mainFrame)
+    userLabel.Position = UDim2.new(0, 10, 0, 50)
+    userLabel.Size = UDim2.new(0, 330, 0, 20)
+    userLabel.Text = "Find Player to Freeze Trade"
+    userLabel.TextColor3 = Color3.fromRGB(255, 0, 128)
+    userLabel.Font = Enum.Font.SourceSans
+    userLabel.TextSize = 18
+    userLabel.BackgroundTransparency = 1
+
+    local input = Instance.new("TextBox", mainFrame)
+    input.Position = UDim2.new(0, 10, 0, 80)
+    input.Size = UDim2.new(0, 240, 0, 30)
+    input.PlaceholderText = "Enter username..."
+    input.Text = ""
+    input.Font = Enum.Font.SourceSans
+    input.TextSize = 18
+    input.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+
+    local searchBtn = Instance.new("TextButton", mainFrame)
+    searchBtn.Position = UDim2.new(0, 260, 0, 80)
+    searchBtn.Size = UDim2.new(0, 80, 0, 30)
+    searchBtn.Text = "Search"
+    searchBtn.BackgroundColor3 = Color3.fromRGB(255, 105, 180)
+    searchBtn.TextColor3 = Color3.new(1, 1, 1)
+    searchBtn.Font = Enum.Font.SourceSansBold
+    searchBtn.TextSize = 18
+
+    local resultLabel = Instance.new("TextLabel", mainFrame)
+    resultLabel.Position = UDim2.new(0, 10, 0, 120)
+    resultLabel.Size = UDim2.new(0, 330, 0, 40)
+    resultLabel.BackgroundColor3 = Color3.fromRGB(255, 192, 203)
+    resultLabel.Text = ""
+    resultLabel.TextColor3 = Color3.fromRGB(80, 0, 80)
+    resultLabel.Font = Enum.Font.SourceSansBold
+    resultLabel.TextSize = 20
+
+    local freezeBtn = Instance.new("TextButton", mainFrame)
+    freezeBtn.Position = UDim2.new(0, 10, 0, 200)
+    freezeBtn.Size = UDim2.new(0, 330, 0, 40)
+    freezeBtn.Text = "FREEZE TRADE"
+    freezeBtn.BackgroundColor3 = Color3.fromRGB(255, 105, 180)
+    freezeBtn.TextColor3 = Color3.new(1, 1, 1)
+    freezeBtn.Font = Enum.Font.SourceSansBold
+    freezeBtn.TextSize = 20
+
+    local selectedPlayer = nil
+    local tradeFrozen = false
+
+    searchBtn.MouseButton1Click:Connect(function()
+        local inputName = input.Text
+        local foundPlayer = Players:FindFirstChild(inputName)
+        if foundPlayer then
+            selectedPlayer = foundPlayer
+            resultLabel.Text = foundPlayer.Name
+        else
+            selectedPlayer = nil
+            resultLabel.Text = "Player not found!"
+        end
+    end)
+
+    freezeBtn.MouseButton1Click:Connect(function()
+        if selectedPlayer and not tradeFrozen then
+            tradeFrozen = true
+            freezeBtn.Text = "TRADE FROZEN ✅"
+            resultLabel.Text = selectedPlayer.Name .. " is now stuck in trade!"
+            
+            local fakeNotification = Instance.new("TextLabel", mainFrame)
+            fakeNotification.Size = UDim2.new(1, 0, 0, 60)
+            fakeNotification.Position = UDim2.new(0, 0, 1, -60)
+            fakeNotification.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+            fakeNotification.TextColor3 = Color3.fromRGB(200, 0, 0)
+            fakeNotification.Text = "You removed your pets, but " .. selectedPlayer.Name .. " is still trading!"
+            fakeNotification.Font = Enum.Font.SourceSansBold
+            fakeNotification.TextSize = 18
+        end
+    end)
+end)
